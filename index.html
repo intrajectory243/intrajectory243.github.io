@@ -19,11 +19,12 @@
         <span class="accent">~/</span><span>intrajectory</span><span>/</span><span>README.md</span>
         <span class="caret"></span>
       </div>
+      <div class="header-main">
       <div class="identity">
         <img class="avatar" src="avatar.jpg" alt="Danial Keshavarzi">
         <div class="identity-text">
           <div class="name-row">
-            <h1>intrajectory</h1>
+            <h1 class="handle" id="handle"><span class="pfx-in">in</span><span class="pfx-tra">tra</span>jectory</h1>
             <span class="real-name">Danial Keshavarzi</span>
           </div>
           <p class="lead">Embedded systems engineer. I write firmware for things that are not allowed to fail.</p>
@@ -34,6 +35,10 @@
             <a class="chip-link" href="https://www.linkedin.com/in/intrajectory">in/intrajectory</a>
           </div>
         </div>
+      </div>
+      <figure class="orbit" id="orbit" tabindex="0" role="button" aria-pressed="false" aria-label="Orbital visual of the name intrajectory. Press to switch between the outside view and my own frame.">
+        <canvas id="orbit-canvas"></canvas>
+      </figure>
       </div>
     </header>
 
@@ -230,5 +235,6 @@
 
   </div>
 </div>
+<script src="orbit.js" defer></script>
 </body>
 </html>
