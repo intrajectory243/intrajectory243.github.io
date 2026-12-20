@@ -12,7 +12,7 @@
 
   const TAU = Math.PI * 2;
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const C = { white: css('--text-primary'), blue: css('--accent-primary'), green: css('--accent-secondary') };
+  const C = { white: css('--text-primary'), blue: css('--orbital-blue'), green: css('--accent-secondary') };
   const bodyColor = b => b.you ? C.green : C.blue;
 
   // ---- Kepler -------------------------------------------------------------

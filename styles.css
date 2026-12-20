@@ -3,7 +3,7 @@
 @font-face{font-family:Geist Mono;src:url('/fonts/geist-mono-latin-400-normal.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
 :root{
  color-scheme:dark;--background-primary:#0D0D0D;--background-secondary:#243243;
- --accent-primary:#0123CD;--accent-secondary:#01CD23;--text-primary:#FFFFFF;--text-secondary:#CCCCCC;
+ --accent-primary:#0123CD;--accent-secondary:#01CD23;--orbital-blue:#568CFF;--text-primary:#FFFFFF;--text-secondary:#CCCCCC;
  --text-shadow:0 0 7px rgb(119 119 119 / 77%);--border:#243243;
  --rail:68px;--drawer:248px;--reading:900px;
  font-family:Inter,system-ui,sans-serif;background:var(--background-primary);color:var(--text-primary);
