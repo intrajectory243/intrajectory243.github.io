@@ -12,8 +12,8 @@
 
   const TAU = Math.PI * 2;
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const C = { blue: css('--accent-primary'), green: css('--accent-secondary') };
-  const bodyColor = (b, i) => b.you || i % 2 === 1 ? C.green : C.blue;
+  const C = { white: css('--text-primary'), blue: css('--accent-primary'), green: css('--accent-secondary') };
+  const bodyColor = b => b.you ? C.green : C.blue;
 
   // ---- Kepler -------------------------------------------------------------
   const T_YOU = 20, A_YOU = 4;
@@ -114,8 +114,8 @@
     // current ellipses, outside view only
     if (e < 0.999) {
       ctx.globalAlpha = (1 - e) * 0.5;
-      bodies.forEach((b, i) => {
-        ctx.strokeStyle = bodyColor(b, i); ctx.lineWidth = 1;
+      bodies.forEach(b => {
+        ctx.strokeStyle = bodyColor(b); ctx.lineWidth = 1;
         ctx.setLineDash(b.you ? [2, 3] : []);
         ctx.beginPath();
         const bb = Math.sqrt(1 - b.e * b.e), cw = Math.cos(b.w), sw = Math.sin(b.w);
@@ -144,13 +144,13 @@
       ctx.globalAlpha = 1;
     };
     const trailAlpha = 0.18 + 0.72 * e;
-    if (e > 0.001) drawTrail(i => [-e * youTrail[i].x, -e * youTrail[i].y], C.blue, 1.25, trailAlpha);
+    if (e > 0.001) drawTrail(i => [-e * youTrail[i].x, -e * youTrail[i].y], C.white, 1.25, trailAlpha);
     bodies.forEach((b, j) => {
       if (b.you) {
         if (e < 0.999) drawTrail(i => [youTrail[i].x * (1 - e), youTrail[i].y * (1 - e)], C.green, 1.2, 0.6 * (1 - e));
         return;
       }
-      drawTrail(i => [trails[j][i].x - e * youTrail[i].x, trails[j][i].y - e * youTrail[i].y], bodyColor(b, j), 0.8 + 0.35 * e, trailAlpha);
+      drawTrail(i => [trails[j][i].x - e * youTrail[i].x, trails[j][i].y - e * youTrail[i].y], bodyColor(b), 0.8 + 0.35 * e, trailAlpha);
     });
 
     burns.forEach(bu => {
@@ -169,10 +169,10 @@
       ctx.fillStyle = color; ctx.beginPath(); ctx.arc(px, py, r, 0, TAU); ctx.fill();
       return [px, py];
     };
-    dot(-e * ym.x, -e * ym.y, 5, C.blue, true);
+    dot(-e * ym.x, -e * ym.y, 5, C.white, true);
     bodies.forEach((b, j) => {
       if (b.you) return;
-      const p = trails[j][N - 1]; dot(p.x - e * ym.x, p.y - e * ym.y, b.size, bodyColor(b, j), false);
+      const p = trails[j][N - 1]; dot(p.x - e * ym.x, p.y - e * ym.y, b.size, bodyColor(b), false);
     });
     dot(ym.x * (1 - e), ym.y * (1 - e), you.size, C.green, true);
 
