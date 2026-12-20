@@ -68,7 +68,7 @@ def shell(path,title,description,body,section=None,extra_scripts='',notfound=Fal
 <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>'''
-    footer = '<footer class="footer"><a href="/">intrajectory.ir</a><a href="/about/">Contact &amp; profiles</a></footer>'
+    footer = '<footer class="footer"><a href="/">intrajectory.ir</a><a href="/about/">About</a></footer>'
     if section is None:
         main = f'<body class="home"><a class="skip" href="#main">Skip to content</a><main id="main" class="home-main">{body}{footer}</main>'
     else:
