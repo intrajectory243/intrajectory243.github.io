@@ -114,7 +114,7 @@ expertise = [
 ]
 experience=[
  ('2025 – present','Embedded systems developer · Lian Battery','Distributed battery management systems, CANopen communication, master firmware, bootloaders, firmware updates, logging, calibration and performance optimisation.'),
- ('2025 – 2026','Mentor · Fanap Campus','Mentoring in a 70-hour embedded systems bootcamp covering C/C++, ESP32, communication protocols, hardware and IoT; hands-on debugging and project guidance.'),
+ ('2025 – 2026','Mentor · Fanap Campus','Mentoring in a 70-hour embedded systems bootcamp using Arduino Uno and the Arduino IDE for students, covering C/C++, communication protocols, hardware and IoT; hands-on debugging and project guidance.'),
  ('2023 – 2024','Embedded developer · Diveline','Wireless audio-reactive WS2813 lighting, precise signal timing, BLE control and animation memory optimisation.'),
  ('2017 – 2020','Independent embedded development','Prototyping and practical embedded systems projects, including distributed sensor networks and industrial applications.'),
  ('2016 – 2019','Undergraduate studies · Shahrood University of Technology','Electronics engineering studies; programming and microcontroller teaching activities.'),
