@@ -7,6 +7,8 @@
   const canvas = document.getElementById('orbit-canvas');
   if (!root || !canvas) return;
   const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const frameLabel = document.getElementById('frame-label');
   const handle = document.getElementById('handle');
 
   const TAU = Math.PI * 2;
@@ -185,6 +187,7 @@
     const inside = goal() === 1;
     if (inside === shown) return; shown = inside;
     root.setAttribute('aria-pressed', String(inside));
+    if (frameLabel) frameLabel.textContent = inside ? 'Observer view' : 'Outside view';
     if (handle) handle.classList.toggle('inside', inside);
   }
   if (window.matchMedia && matchMedia('(hover: hover)').matches) {
@@ -194,7 +197,7 @@
   // A click while hovering locks the inside view; otherwise it flips the view.
   const toggle = () => { pinned = (hovering && pinned === null) ? 1 : (goal() ? 0 : 1); setLabels(); };
   root.addEventListener('click', toggle);
-  root.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggle(); } });
+  if (root.tagName !== 'BUTTON') root.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggle(); } });
   setLabels();
 
   // pause the simulation while the header is off screen
@@ -216,3 +219,4 @@
   }
   requestAnimationFrame(frame);
 })();
+

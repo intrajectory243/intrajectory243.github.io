@@ -1,279 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>intrajectory — Danial Keshavarzi</title>
-<meta name="description" content="Danial Keshavarzi — embedded systems engineer. Firmware for batteries, buses, and bootloaders.">
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="fonts/geist-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#0D0D0D">
+<title>Danial Keshavarzi — Intrajectory</title>
+<meta name="description" content="Personal website of Danial Keshavarzi: engineering, mathematics, physics, astronomy and other interests.">
+<link rel="canonical" href="https://intrajectory.ir/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Danial Keshavarzi — Intrajectory">
+<meta property="og:description" content="Personal website of Danial Keshavarzi: engineering, mathematics, physics, astronomy and other interests.">
+<meta property="og:url" content="https://intrajectory.ir/">
+<meta property="og:image" content="https://intrajectory.ir/avatar.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
 </head>
-<body>
-<div class="page">
-  <div class="col">
-
-    <header class="header">
-      <div class="breadcrumb">
-        <span class="accent">~/</span><span>intrajectory</span><span>/</span><span>README.md</span>
-        <span class="caret"></span>
-      </div>
-      <div class="header-main">
-      <div class="identity">
-        <img class="avatar" src="avatar.jpg" alt="Danial Keshavarzi">
-        <div class="identity-text">
-          <div class="name-row">
-            <h1 class="handle" id="handle"><span class="pfx-in">in</span><span class="pfx-tra">tra</span>jectory</h1>
-            <span class="real-name">Danial Keshavarzi</span>
-          </div>
-          <p class="lead">Embedded systems engineer. I write firmware for things that are not allowed to fail.</p>
-          <p class="manifesto">Putting meaning into a meaningless world, one deterministic loop at a time.</p>
-          <div class="meta-chips">
-            <span class="chip">Tehran, IR · UTC+3:30</span>
-            <span class="chip">C / C++ · STM32 · ESP32</span>
-            <a class="chip-link" href="https://www.linkedin.com/in/intrajectory">in/intrajectory</a>
-          </div>
-        </div>
-      </div>
-      <figure class="orbit" id="orbit" tabindex="0" role="button" aria-pressed="false" aria-label="Orbital visual of the name intrajectory. Press to switch between the outside view and my own frame.">
-        <canvas id="orbit-canvas"></canvas>
-      </figure>
-      </div>
-    </header>
-
-    <div class="strip">
-      <div class="strip-cell">
-        <div class="kicker">NOW</div>
-        <div class="strip-body">Building a distributed, multi-node Battery Management System at <span class="accent">Lian Battery</span>.</div>
-      </div>
-      <div class="strip-cell">
-        <div class="kicker">DEEP END</div>
-        <div class="strip-body">A clean <span class="accent">CANopenNode</span> port running on both STM32 and ESP32, with the CAN bus load tuned to keep up.</div>
-      </div>
-      <div class="strip-cell">
-        <div class="kicker">ALSO</div>
-        <div class="strip-body">I mentor because I like helping people with their problems. Sitting with someone else's timing bug is a good way to spend an evening.</div>
-      </div>
-    </div>
-
-    <section class="section">
-      <div class="section-head"><h2>## STACK</h2><div class="rule"></div></div>
-      <div class="stack-grid">
-        <div class="stack-group">
-          <div class="group-label">languages</div>
-          <div class="chip-wrap">
-            <span class="stack-chip">C</span>
-            <span class="stack-chip">C++</span>
-            <span class="stack-chip">Python</span>
-            <span class="stack-chip">JavaScript</span>
-            <span class="stack-chip">PHP</span>
-            <span class="stack-chip">BASIC</span>
-            <span class="stack-chip">Bash</span>
-            <span class="stack-chip">ARM Assembly</span>
-            <span class="stack-chip">Linker scripts</span>
-          </div>
-          <p class="group-note">Never cared much about the tool, as long as it gets the work done.</p>
-        </div>
-        <div class="stack-group">
-          <div class="group-label">silicon &amp; runtimes</div>
-          <div class="chip-wrap">
-            <span class="stack-chip">STM32 (F / G / H)</span>
-            <span class="stack-chip">ESP32 / ESP-IDF</span>
-            <span class="stack-chip">AVR / Arduino</span>
-            <span class="stack-chip">FreeRTOS</span>
-            <span class="stack-chip">HAL / LL</span>
-            <span class="stack-chip">bare metal</span>
-          </div>
-        </div>
-        <div class="stack-group">
-          <div class="group-label">wires, protocols &amp; networks</div>
-          <div class="chip-wrap">
-            <span class="stack-chip">CAN / CANopen</span>
-            <span class="stack-chip">CANopenNode</span>
-            <span class="stack-chip">Modbus</span>
-            <span class="stack-chip">I2C</span>
-            <span class="stack-chip">SPI</span>
-            <span class="stack-chip">UART / RS-485</span>
-            <span class="stack-chip">USB CDC</span>
-            <span class="stack-chip">BLE</span>
-            <span class="stack-chip">MQTT</span>
-            <span class="stack-chip">LAN/MAN cabling (passive)</span>
-            <span class="stack-chip">LAN/MAN networking (active)</span>
-          </div>
-        </div>
-        <div class="stack-group">
-          <div class="group-label">firmware craft</div>
-          <div class="chip-wrap">
-            <span class="stack-chip">Bootloaders &amp; OTA</span>
-            <span class="stack-chip">DMA &amp; interrupts</span>
-            <span class="stack-chip">Watchdogs</span>
-            <span class="stack-chip">Memory &amp; footprint tuning</span>
-            <span class="stack-chip">Logging &amp; tracing</span>
-            <span class="stack-chip">Config &amp; calibration storage</span>
-            <span class="stack-chip">Power management</span>
-            <span class="stack-chip">Live memory inspection</span>
-            <span class="stack-chip">Debugging running systems</span>
-          </div>
-          <p class="group-note">I like reading the memory of a running program to see what its state really is — the fastest way I know to understand a system that won't hold still.</p>
-        </div>
-        <div class="stack-group">
-          <div class="group-label">bench &amp; tooling</div>
-          <div class="chip-wrap">
-            <span class="stack-chip">STM32CubeIDE</span>
-            <span class="stack-chip">CMake / Make</span>
-            <span class="stack-chip">GDB / OpenOCD</span>
-            <span class="stack-chip">SWD / JTAG</span>
-            <span class="stack-chip">Logic analyzer</span>
-            <span class="stack-chip">Oscilloscope</span>
-            <span class="stack-chip">Git</span>
-          </div>
-        </div>
-        <div class="stack-group">
-          <div class="group-label">problems i like</div>
-          <div class="chip-wrap">
-            <span class="stack-chip">Battery management</span>
-            <span class="stack-chip">Distributed embedded systems</span>
-            <span class="stack-chip">Real-time timing</span>
-            <span class="stack-chip">Fault tolerance</span>
-            <span class="stack-chip">Hardware–software integration</span>
-            <span class="stack-chip">Astrophysics</span>
-            <span class="stack-chip">Orbital mechanics</span>
-          </div>
-          <p class="group-note">Astronomy is the one I do for love: stellar physics, orbits, and the arithmetic of very large distances. Firmware is how I earn the telescope time.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-head"><h2>## WORK</h2><div class="rule"></div></div>
-      <div class="terminal">
-        <div><span class="accent">$</span> ls ~/repos --public</div>
-        <div class="faint">total 0 — my code ships inside hardware, not repositories. Here's what it does.</div>
-      </div>
-      <div class="work-grid">
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title">bms-master-fw</div>
-            <span class="pill">private</span>
-          </div>
-          <p class="card-body">Master controller firmware written from scratch for a multi-node BMS: node discovery, logging, calibration, config subsystems.</p>
-          <div class="card-footer">C · STM32 · CANopen</div>
-        </div>
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title">canopen-port</div>
-            <span class="pill">private</span>
-          </div>
-          <p class="card-body">CANopenNode adapted for STM32 and ESP32, plus a dual-target bootloader and firmware-update path for master and slave units.</p>
-          <div class="card-footer">C · ESP32 · bootloader</div>
-        </div>
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title">audio-reactive-leds</div>
-            <span class="pill">archived</span>
-          </div>
-          <p class="card-body">WS2813 lighting that dances to sound: cycle-counted bit timing, BLE control, and animation buffers that fit in the RAM you have.</p>
-          <div class="card-footer">C · BLE · DSP-lite</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-head"><h2>## PROJECTS</h2><div class="rule"></div></div>
-      <div class="work-grid">
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title">halves</div>
-            <span class="pill">live</span>
-          </div>
-          <p class="card-body">Self-hosted shared-expense tracker for splitting costs between people. Running at <a href="https://halves.ir">halves.ir</a>.</p>
-          <div class="card-footer">Python · FastAPI · SQLite · JS</div>
-        </div>
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title">silo-chiller-alarm</div>
-            <span class="pill">client</span>
-          </div>
-          <p class="card-body">GSM temperature monitor for industrial silo chillers: remote control over SMS and alerts the moment something fails.</p>
-          <div class="card-footer">C · SIM800 · GSM</div>
-        </div>
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title">photon</div>
-            <span class="pill">startup</span>
-          </div>
-          <p class="card-body">Wireless sports-sensor network: an ATmega32 master and ATmega8 nodes over nRF24L01+, sensing with IR and piezo.</p>
-          <div class="card-footer">C · AVR · nRF24L01+</div>
-        </div>
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title">intrasoil</div>
-            <span class="pill">prototype</span>
-          </div>
-          <p class="card-body">Soil temperature, pH, moisture and EC monitoring that switches on spraying by itself. A university course prototype.</p>
-          <div class="card-footer">C · sensors · automation</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-head"><h2>## TIMELINE</h2><div class="rule"></div></div>
-      <div class="timeline">
-        <div class="timeline-row">
-          <div class="timeline-date">2025 — now</div>
-          <div class="timeline-content">
-            <div class="role-line">Embedded Systems Developer · <span class="org">Lian Battery</span></div>
-            <div class="role-desc">Distributed BMS architecture: master firmware from zero, CANopen comms, bootloaders, bus-load tuning, watchdogs.</div>
-          </div>
-        </div>
-        <div class="timeline-row">
-          <div class="timeline-date">2025 — 2026</div>
-          <div class="timeline-content">
-            <div class="role-line">Mentor · <span class="org">Fanap Campus</span></div>
-            <div class="role-desc">70-hour embedded bootcamp: C/C++, ESP32, protocols, hardware design, IoT. Debugged whatever the students set on fire.</div>
-          </div>
-        </div>
-        <div class="timeline-row">
-          <div class="timeline-date">2023 — 2024</div>
-          <div class="timeline-content">
-            <div class="role-line">Embedded Developer · <span class="org">Diveline</span></div>
-            <div class="role-desc">Wireless audio-reactive LED system on WS2813 — timing-critical signal generation and BLE control.</div>
-          </div>
-        </div>
-        <div class="timeline-row">
-          <div class="timeline-date">2017 — 2020</div>
-          <div class="timeline-content">
-            <div class="role-line">Freelance · <span class="org">embedded odd jobs</span></div>
-            <div class="role-desc">Where the soldering-iron scars come from.</div>
-          </div>
-        </div>
-        <div class="timeline-row">
-          <div class="timeline-date">2016 — 2019</div>
-          <div class="timeline-content">
-            <div class="role-line">Electrical &amp; Electronics Engineering · <span class="org">Shahrood University of Technology</span></div>
-            <div class="role-desc">Before that: Sampad (National Organization for Development of Exceptional Talents).</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-head"><h2>## STATS</h2><div class="rule"></div></div>
-      <div class="stats-grid">
-        <img src="https://github-readme-stats.vercel.app/api?username=intrajectory243&show_icons=true&hide_border=true&bg_color=0e0d0c&title_color=b7e3a1&text_color=a49b8e&icon_color=c8b98f&cache_seconds=86400" alt="GitHub stats for intrajectory243" loading="lazy">
-        <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=intrajectory243&layout=compact&hide_border=true&bg_color=0e0d0c&title_color=b7e3a1&text_color=a49b8e&cache_seconds=86400" alt="Top languages for intrajectory243" loading="lazy">
-      </div>
-    </section>
-
-    <footer class="footer">
-      <span>while (1) { learn(); ship(); reset_watchdog(); }</span>
-      <span><a href="https://www.linkedin.com/in/intrajectory">linkedin.com/in/intrajectory</a> · danial.mathematics@gmail.com</span>
-    </footer>
-
-  </div>
-</div>
-<script src="orbit.js" defer></script>
+<body class="home"><a class="skip" href="#main">Skip to content</a><main id="main" class="home-main"><section class="hero" aria-label="Introduction">
+<div class="identity"><img class="avatar" src="/avatar.jpg" alt="Danial Keshavarzi" width="112" height="112">
+<h1 id="handle" class="wordmark"><span class="pfx-in">in</span><span class="pfx-tra">tra</span>jectory</h1>
+<p class="real-name">Danial Keshavarzi</p><p class="manifesto">Putting meaning into a meaningless world.</p>
+<p class="intro">I build embedded systems, study mathematics and the physical universe, and enjoy exploring questions wherever they lead.</p></div>
+<figure class="orbital-figure">
+<button id="orbit" class="orbit" type="button" aria-pressed="false" aria-label="Switch orbital reference frame"><canvas id="orbit-canvas" width="400" height="400">Orbital simulation: a moving observer on a Keplerian orbit.</canvas><span class="frame-label" id="frame-label">Outside view</span></button>
+<figcaption>Click or tap to change the reference frame.</figcaption>
+</figure></section>
+<nav class="portal-grid" aria-label="Explore the site"><a class="portal" href="/engineering/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><span><strong>Engineering</strong><small>Professional work and expertise</small></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="portal" href="/projects/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7L4 19a1.5 1.5 0 0 0 1.3 2h13.4a1.5 1.5 0 0 0 1.3-2l-6-9V3M7 15h10"/></svg><span><strong>Projects &amp; Experiments</strong><small>Things built, tested and explored</small></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="portal" href="/mathematics/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4H5l8 8-8 8h14"/></svg><span><strong>Mathematics</strong><small>A personal notebook of abstractions</small></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="portal" href="/physics/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span><strong>Physics</strong><small>Models of the physical world</small></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="portal" href="/astronomy/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 14-8 4 7-14 8zM14 5l4 7M11 16v2m0 0-5 4m5-4 5 4"/></svg><span><strong>Astronomy</strong><small>The sky, stars and their motion</small></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="portal" href="/philosophy/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-3-2-7-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1zM12 5v15"/></svg><span><strong>Philosophy</strong><small>Questions about existence and society</small></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="portal" href="/interests/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 2 3 3-3v3c4 1 6 4 5 8l-1 3H7l1-3 4-4-5 2-3-2 4-5zM6 17h12l2 4H4z"/><circle cx="10" cy="8" r=".6" fill="currentColor"/></svg><span><strong>Interests</strong><small>Chess, stories, films and games</small></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="portal" href="/about/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span><strong>About</strong><small>Presence, profiles and contact</small></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></nav><footer class="footer"><a href="/">intrajectory.ir</a><a href="/about/">Contact &amp; profiles</a></footer></main>
+<script src="/orbit.js" defer></script>
 </body>
 </html>
