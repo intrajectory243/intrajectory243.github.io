@@ -147,15 +147,12 @@ for slug,title,kind,tech,desc in PROJECTS:
     page('projects/'+slug,title,desc,body,'projects')
 
 NOTEBOOKS={
- 'mathematics':('Mathematics','Personal notebook for mathematical questions, derivations and explorations.', [('Analysis',['Sequences and series','Differential equations']),('Algebra',['Linear algebra','Abstract algebra']),('Geometry',['Euclidean geometry','Spherical geometry']),('Probability & statistics',[])]),
- 'physics':('Physics','Personal notebook for physical models and phenomena.', [('Classical mechanics',['Kinematics','Dynamics']),('Electromagnetism',[]),('Thermodynamics',[]),('Quantum physics',[]),('Relativity',[])]),
- 'astronomy':('Astronomy','Personal notebook for studying the sky and the physical universe.', [('Spherical astronomy',['Celestial coordinate systems','Astronomical geometry']),('Celestial mechanics',['Keplerian orbits','Reference frames']),('Astrophysics',['Stellar structure and evolution']),('Cosmology',[]),('Observational astronomy',[]),('Data analysis',[])])
+ 'mathematics':('Mathematics','Personal notebook for mathematical questions, derivations and explorations.'),
+ 'physics':('Physics','Personal notebook for physical models and phenomena.'),
+ 'astronomy':('Astronomy','Personal notebook for studying the sky and the physical universe.')
 }
-def notebook_tree(branches):
-    return '<div class="notebook-tree">'+''.join(f'<details class="topic"><summary>{icon("folder")}<span>{e(name)}</span></summary><div class="topic-body">'+(''.join(f'<details class="topic nested"><summary><span>{e(sub)}</span></summary><p class="empty-note">No published notes yet.</p></details>' for sub in subs) if subs else '<p class="empty-note">No published notes yet.</p>')+'</div></details>' for name,subs in branches)+'</div>'
-# Subjects are directory scaffolding, not claims of published notes.
-for slug,(title,desc,branches) in NOTEBOOKS.items():
-    page(slug,title,desc,header(title,desc)+notebook_tree(branches),slug)
+for slug,(title,desc) in NOTEBOOKS.items():
+    page(slug,title,desc,header(title)+'<p class="secondary">Not implemented yet.</p>',slug)
 page('philosophy','Philosophy','A space for philosophical reflection.',header('Philosophy')+'<p class="empty-note">No entries published yet.</p>','philosophy')
 
 INTERESTS=[
