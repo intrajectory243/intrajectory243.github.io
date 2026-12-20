@@ -8,13 +8,12 @@
   if (!root || !canvas) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const frameLabel = document.getElementById('frame-label');
   const handle = document.getElementById('handle');
 
   const TAU = Math.PI * 2;
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const C = { sand: css('--accent-sand'), green: css('--accent-green'), muted: css('--text-muted'),
-              dim: css('--text-dim'), burn: css('--burn') || '#f0a868', border: css('--border') };
+  const C = { blue: css('--accent-primary'), green: css('--accent-secondary') };
+  const bodyColor = (b, i) => b.you || i % 2 === 1 ? C.green : C.blue;
 
   // ---- Kepler -------------------------------------------------------------
   const T_YOU = 20, A_YOU = 4;
@@ -115,8 +114,8 @@
     // current ellipses, outside view only
     if (e < 0.999) {
       ctx.globalAlpha = (1 - e) * 0.5;
-      bodies.forEach(b => {
-        ctx.strokeStyle = b.you ? C.green : C.dim; ctx.lineWidth = 1;
+      bodies.forEach((b, i) => {
+        ctx.strokeStyle = bodyColor(b, i); ctx.lineWidth = 1;
         ctx.setLineDash(b.you ? [2, 3] : []);
         ctx.beginPath();
         const bb = Math.sqrt(1 - b.e * b.e), cw = Math.cos(b.w), sw = Math.sin(b.w);
@@ -144,21 +143,21 @@
       }
       ctx.globalAlpha = 1;
     };
-    const trailAlpha = 0.18 + 0.6 * e;
-    if (e > 0.001) drawTrail(i => [-e * youTrail[i].x, -e * youTrail[i].y], C.sand, 1, trailAlpha);
+    const trailAlpha = 0.18 + 0.72 * e;
+    if (e > 0.001) drawTrail(i => [-e * youTrail[i].x, -e * youTrail[i].y], C.blue, 1.25, trailAlpha);
     bodies.forEach((b, j) => {
       if (b.you) {
         if (e < 0.999) drawTrail(i => [youTrail[i].x * (1 - e), youTrail[i].y * (1 - e)], C.green, 1.2, 0.6 * (1 - e));
         return;
       }
-      drawTrail(i => [trails[j][i].x - e * youTrail[i].x, trails[j][i].y - e * youTrail[i].y], C.muted, 0.8, trailAlpha);
+      drawTrail(i => [trails[j][i].x - e * youTrail[i].x, trails[j][i].y - e * youTrail[i].y], bodyColor(b, j), 0.8 + 0.35 * e, trailAlpha);
     });
 
     burns.forEach(bu => {
       const age = simT - bu.t; if (age > 30) return;
       const [px, py] = P(bu.x - e * ym.x, bu.y - e * ym.y);
       ctx.globalAlpha = Math.max(0, 1 - age / 30) * 0.9;
-      ctx.strokeStyle = C.burn; ctx.lineWidth = 1;
+      ctx.strokeStyle = C.green; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(px - 3, py - 3); ctx.lineTo(px + 3, py + 3); ctx.moveTo(px + 3, py - 3); ctx.lineTo(px - 3, py + 3); ctx.stroke();
       if (age < 1.2) { ctx.globalAlpha = 1 - age / 1.2; ctx.beginPath(); ctx.arc(px, py, 3 + age * 14, 0, TAU); ctx.stroke(); }
       ctx.globalAlpha = 1;
@@ -170,10 +169,10 @@
       ctx.fillStyle = color; ctx.beginPath(); ctx.arc(px, py, r, 0, TAU); ctx.fill();
       return [px, py];
     };
-    dot(-e * ym.x, -e * ym.y, 5, C.sand, true);
+    dot(-e * ym.x, -e * ym.y, 5, C.blue, true);
     bodies.forEach((b, j) => {
       if (b.you) return;
-      const p = trails[j][N - 1]; dot(p.x - e * ym.x, p.y - e * ym.y, b.size, C.muted, false);
+      const p = trails[j][N - 1]; dot(p.x - e * ym.x, p.y - e * ym.y, b.size, bodyColor(b, j), false);
     });
     dot(ym.x * (1 - e), ym.y * (1 - e), you.size, C.green, true);
 
@@ -187,7 +186,6 @@
     const inside = goal() === 1;
     if (inside === shown) return; shown = inside;
     root.setAttribute('aria-pressed', String(inside));
-    if (frameLabel) frameLabel.textContent = inside ? 'Observer view' : 'Outside view';
     if (handle) handle.classList.toggle('inside', inside);
   }
   if (window.matchMedia && matchMedia('(hover: hover)').matches) {

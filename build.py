@@ -98,8 +98,7 @@ home=f'''<section class="hero" aria-label="Introduction">
 <p class="real-name">Danial Keshavarzi</p><p class="manifesto">Putting meaning into a meaningless world.</p>
 <p class="intro">I build embedded systems, study mathematics and the physical universe, and enjoy exploring questions wherever they lead.</p></div>
 <figure class="orbital-figure">
-<button id="orbit" class="orbit" type="button" aria-pressed="false" aria-label="Switch orbital reference frame"><canvas id="orbit-canvas" width="400" height="400">Orbital simulation: a moving observer on a Keplerian orbit.</canvas><span class="frame-label" id="frame-label">Outside view</span></button>
-<figcaption>Click or tap to change the reference frame.</figcaption>
+<button id="orbit" class="orbit" type="button" aria-pressed="false" aria-label="Switch orbital reference frame"><canvas id="orbit-canvas" width="400" height="400">Orbital simulation: a moving observer on a Keplerian orbit.</canvas></button>
 </figure></section>
 <nav class="portal-grid" aria-label="Explore the site">{home_nav}</nav>'''
 write('index.html',shell('','Danial Keshavarzi','Personal website of Danial Keshavarzi: engineering, mathematics, physics, astronomy and other interests.',home,extra_scripts='<script src="/orbit.js" defer></script>'))

@@ -5,8 +5,6 @@
  color-scheme:dark;--background-primary:#0D0D0D;--background-secondary:#243243;
  --accent-primary:#0123CD;--accent-secondary:#01CD23;--text-primary:#FFFFFF;--text-secondary:#CCCCCC;
  --text-shadow:0 0 7px rgb(119 119 119 / 77%);--border:#243243;
- --accent-green:var(--accent-secondary);--accent-sand:var(--text-primary);--text-muted:var(--text-secondary);
- --text-dim:var(--accent-primary);--burn:var(--accent-secondary);
  --rail:68px;--drawer:248px;--reading:900px;
  font-family:Inter,system-ui,sans-serif;background:var(--background-primary);color:var(--text-primary);
 }
@@ -41,8 +39,6 @@ img{max-width:100%;display:block}
 .orbital-figure{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
 .orbit{padding:0;display:block;width:100%;max-width:400px;border:0;border-radius:8px;background:transparent;position:relative;touch-action:manipulation}
 .orbit canvas{display:block;width:100%;aspect-ratio:1/1;height:auto}
-.frame-label{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);white-space:nowrap;font-size:.75rem;color:var(--text-primary);background:var(--background-secondary);border-radius:4px;padding:4px 10px}
-figcaption{font-size:.77rem;color:var(--text-secondary);text-align:center}
 .portal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;padding:32px 0 44px}
 .portal{display:grid;grid-template-columns:24px minmax(0,1fr) 15px;align-items:start;gap:10px;padding:18px 0;text-decoration:none;border-bottom:1px solid var(--border);line-height:1.4}
 .portal>.icon:first-child{color:var(--accent-secondary);width:23px;height:23px}
