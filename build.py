@@ -68,7 +68,7 @@ def shell(path,title,description,body,section=None,extra_scripts='',notfound=Fal
 <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>'''
-    footer = '<footer class="footer"><a href="/">intrajectory.ir</a><a href="/about/">About</a></footer>'
+    footer = '<footer class="footer"><a href="/">intrajectory.ir</a><code class="footer-loop">while (1) { learn(); ship(); reset_watchdog(); }</code><a href="/about/">About</a></footer>'
     if section is None:
         main = f'<body class="home"><a class="skip" href="#main">Skip to content</a><main id="main" class="home-main">{body}{footer}</main>'
     else:
@@ -95,7 +95,7 @@ home_nav=''.join(f'<a class="portal" href="/{slug}/">{icon(symbol)}<span><strong
 home=f'''<section class="hero" aria-label="Introduction">
 <div class="identity"><img class="avatar" src="/avatar.jpg" alt="Danial Keshavarzi" width="112" height="112">
 <h1 id="handle" class="wordmark"><span class="pfx-in">in</span><span class="pfx-tra">tra</span>jectory</h1>
-<p class="real-name">Danial Keshavarzi</p><p class="manifesto">Putting meaning into a meaningless world.</p>
+<p class="real-name">Danial Keshavarzi</p><p class="manifesto">Putting meaning into a meaningless world, one deterministic loop at a time.</p>
 <p class="intro">I build embedded systems, study mathematics and the physical universe, and enjoy exploring questions wherever they lead.</p></div>
 <figure class="orbital-figure">
 <button id="orbit" class="orbit" type="button" aria-pressed="false" aria-label="Switch orbital reference frame"><canvas id="orbit-canvas" width="400" height="400">Orbital simulation: a moving observer on a Keplerian orbit.</canvas></button>
