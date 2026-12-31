@@ -5,6 +5,13 @@ from html import escape as e
 
 ROOT = Path(__file__).resolve().parent
 BASE = 'https://intrajectory.ir'
+HEADLINE = 'Embedded Systems Engineer | Firmware Architecture & Development | Systems Programming | C/C++ | CAN & CANopen'
+CV_PATH = '/Danial-Keshavarzi-CV.pdf'
+CANOPEN_PR = 'https://github.com/CANopenNode/CanOpenSTM32/pull/143'
+
+def cv_link():
+    return f'<a class="action" href="{CV_PATH}" download>Download CV (PDF)</a>'
+
 SECTIONS = [
     ('engineering', 'Engineering', 'cpu', 'Professional work and expertise'),
     ('projects', 'Projects & Experiments', 'flask', 'Things built, tested and explored'),
@@ -95,40 +102,41 @@ home_nav=''.join(f'<a class="portal" href="/{slug}/">{icon(symbol)}<span><strong
 home=f'''<section class="hero" aria-label="Introduction">
 <div class="identity"><img class="avatar" src="/avatar.jpg" alt="Danial Keshavarzi" width="112" height="112">
 <h1 id="handle" class="wordmark"><span class="pfx-in">in</span><span class="pfx-tra">tra</span>jectory</h1>
-<p class="real-name">Danial Keshavarzi</p><p class="manifesto">Putting meaning into a meaningless world, one deterministic loop at a time.</p>
+<p class="real-name">Danial Keshavarzi</p>
+<p>{e(HEADLINE)}</p><p class="manifesto">Putting meaning into a meaningless world, one deterministic loop at a time.</p>
 <p class="intro">I build embedded systems, study mathematics and the physical universe, and enjoy exploring questions wherever they lead.</p></div>
 <figure class="orbital-figure">
 <button id="orbit" class="orbit" type="button" aria-pressed="false" aria-label="Switch orbital reference frame"><canvas id="orbit-canvas" width="400" height="400">Orbital simulation: a moving observer on a Keplerian orbit.</canvas></button>
 </figure></section>
 <nav class="portal-grid" aria-label="Explore the site">{home_nav}</nav>'''
-write('index.html',shell('','Danial Keshavarzi','Personal website of Danial Keshavarzi: engineering, mathematics, physics, astronomy and other interests.',home,extra_scripts='<script src="/orbit.js" defer></script>'))
+write('index.html',shell('','Danial Keshavarzi',f'{HEADLINE}. Personal website of Danial Keshavarzi: engineering, mathematics, physics, astronomy and other interests.',home,extra_scripts='<script src="/orbit.js" defer></script>'))
 
 def block(title,html): return f'<section class="section"><h2>{e(title)}</h2>{html}</section>'
 def chips(items): return '<ul class="chips">'+''.join(f'<li>{e(x)}</li>' for x in items)+'</ul>'
 expertise = [
  ('Core languages & platforms',['C / C++','STM32 (F / G / H)','ESP32 / ESP-IDF','AVR','FreeRTOS','Bare metal','ARM Assembly']),
  ('Communications',['CAN / CANopen','CANopenNode','SPI','I²C','UART / RS-485','USB CDC','BLE','MQTT','Modbus']),
- ('Firmware engineering',['Bootloaders & OTA','DMA & interrupts','Watchdogs','Logging & tracing','Memory optimisation','Fault handling','Calibration & configuration']),
+ ('Firmware engineering',['Bootloaders & OTA','DCAN500','DMA & interrupts','Watchdogs','Logging & tracing','Memory optimisation','Fault handling','Calibration & configuration']),
  ('Tools & additional languages',['GDB / OpenOCD','SWD / JTAG','Logic analyser','Oscilloscope','CMake / Make','Git','Python','JavaScript','Bash','PHP']),
 ]
 experience=[
- ('2025 – present','Embedded systems developer · Lian Battery','Distributed battery management systems, CANopen communication, master firmware, bootloaders, firmware updates, logging, calibration and performance optimisation.'),
+ ('2025 – 2026','Embedded systems developer · Lian Battery','Designed and implemented bootloaders and distributed OTA firmware updates for a multi-node battery management system. Ported CANopenNode across STM32 and ESP32, integrated DCAN500 drivers, and improved CAN network performance and log extraction. Refactored firmware architecture to improve modularity, hardware portability and fault tolerance, and developed logging, calibration, configuration and persistent storage. Co-designed the Master controller firmware architecture, contributed to technical decisions, and guided collaborative implementation through engineering mentorship.'),
  ('2025 – 2026','Mentor · Fanap Campus','Mentoring in a 70-hour embedded systems bootcamp using Arduino Uno and the Arduino IDE for students, covering C/C++, communication protocols, hardware and IoT; hands-on debugging and project guidance.'),
  ('2023 – 2024','Embedded developer · Diveline','Wireless audio-reactive WS2813 lighting, precise signal timing, BLE control and animation memory optimisation.'),
- ('2017 – 2020','Independent embedded development','Prototyping and practical embedded systems projects, including distributed sensor networks and industrial applications.'),
+ ('2017 – 2025','Independent embedded development','Prototyping and practical embedded systems projects, including distributed sensor networks and industrial applications.'),
  ('2016 – 2019','Undergraduate studies · Shahrood University of Technology','Electronics engineering studies; programming and microcontroller teaching activities.'),
 ]
-eng = header('Engineering','Embedded systems engineering, with a focus on reliable firmware and distributed communication.')
+eng = header('Engineering',HEADLINE)
 eng += '<p class="large-note">I write firmware for things that are not allowed to fail.</p><p>My work centres on real-time behaviour, hardware–software integration, and diagnosing systems under actual operating conditions.</p>'
 eng += block('Technical expertise','<div class="expertise-grid">'+''.join(f'<div><h3>{e(n)}</h3>{chips(items)}</div>' for n,items in expertise)+'</div>')
 eng += block('Experience','<ol class="timeline">'+''.join(f'<li><time>{e(d)}</time><div><h3>{e(t)}</h3><p>{e(desc)}</p></div></li>' for d,t,desc in experience)+'</ol>')
-eng += block('Work & contributions','<p>Selected engineering work, including firmware for battery management systems, distributed sensor systems and lighting applications, is documented in <a href="/projects/">Projects &amp; Experiments</a>.</p><p><a href="https://github.com/intrajectory243">GitHub profile '+icon('external')+'</a></p>')
-eng += block('Professional services','<ul class="plain-list"><li>Embedded firmware development and integration</li><li>Technical consultancy and troubleshooting</li><li>Technical mentoring</li></ul><p><a href="/about/">Contact me '+icon('arrow')+'</a></p><button class="action print-trigger" onclick="window.print()" type="button">Print / save professional profile</button>')
-page('engineering','Engineering','Professional experience and expertise in embedded systems and firmware.',eng,'engineering')
+eng += block('Work & contributions','<p>Selected engineering work, including firmware for battery management systems, distributed sensor systems and lighting applications, is documented in <a href="/projects/">Projects &amp; Experiments</a>.</p><p>Open-source contributor to CANopenSTM32: <a href="'+CANOPEN_PR+'">merged PR #143 '+icon('external')+'</a>, fixing recovery from late synchronous TPDO errors.</p><p><a href="https://github.com/intrajectory243">GitHub profile '+icon('external')+'</a></p>')
+eng += block('Professional services','<ul class="plain-list"><li>Embedded firmware development and integration</li><li>Technical consultancy and troubleshooting</li><li>Technical mentoring</li></ul><p><a href="/about/">Contact me '+icon('arrow')+'</a></p>'+cv_link()+'<button class="action print-trigger" onclick="window.print()" type="button">Print / save professional profile</button>')
+page('engineering','Engineering',HEADLINE,eng,'engineering')
 
 PROJECTS=[
- ('bms-master-fw','BMS master firmware','Professional work','C · STM32 · CANopen','Master controller firmware for a multi-node battery management system: node discovery, logging, calibration and configuration.'),
- ('canopen-port','CANopen port & firmware updates','Professional work','C · STM32 · ESP32 · CANopenNode','CANopenNode adaptation for STM32 and ESP32, alongside bootloader and firmware update paths for master and slave units.'),
+ ('bms-master-fw','BMS master firmware','Professional work','C · STM32 · CANopen','Collaborative Master controller firmware architecture for a multi-node battery management system, including technical decision-making and engineering mentorship; node discovery, logging, calibration and configuration.'),
+ ('canopen-port','CANopen port & firmware updates','Professional work','C · STM32 · ESP32 · CANopenNode','CANopenNode porting for STM32 and ESP32, DCAN500 driver integration, CAN network performance improvements, and bootloader and OTA firmware update development for master and slave units.'),
  ('audio-reactive-leds','Audio-reactive lighting','Archived work','C · WS2813 · BLE','Wireless audio-reactive LED lighting with precise timing, audio synchronisation and memory-conscious animation rendering.'),
  ('halves','Halves','Personal project','Web application','Shared-expense tracker for splitting costs between people.'),
  ('silo-chiller-alarm','Industrial chiller alarm','Prototype','ATmega32 · SIM800 · SMS','GSM-based industrial alarm prototype with SMS alerts and configurable recipients.'),
@@ -167,10 +175,15 @@ for slug,title,symbol,desc in INTERESTS:
     page('interests/'+slug,title,desc,header(title,desc,('/interests/','← Interests'))+more,'interests')
 
 about=header('About')+'''<div class="about-id"><img class="avatar" src="/avatar.jpg" width="112" height="112" alt="Danial Keshavarzi"><div><h2>Danial Keshavarzi</h2><p class="secondary">intrajectory</p></div></div>'''
-about+=block('Current presence','<dl class="facts"><dt>Location</dt><dd>Tehran, Iran</dd><dt>Work</dt><dd>Embedded systems development and consultancy</dd></dl>')
+about+=f'<p class="lede">{e(HEADLINE)}</p>'
+about+=block('Professional profile',"""<p>I'm an embedded systems engineer interested in low-level programming, software architecture, and understanding how complex systems work.</p>
+<p>I care about writing software that behaves predictably, performs reliably, and remains maintainable. I prefer to understand the underlying problem before choosing a solution and avoid complexity where it serves no real purpose.</p>
+<p>While most of my professional work has been in embedded firmware, I also enjoy systems programming, software design, and open-source development. For me, programming is as much about understanding how things work as it is about building them.</p>""")
+about+=block('Current presence','<dl class="facts"><dt>Location</dt><dd>Mashhad, Iran</dd><dt>Work</dt><dd>Embedded systems development and consultancy</dd></dl>')
 about+=block('Contact','<a class="profile-link" href="mailto:danial.mathematics@gmail.com">'+icon('mail')+'<span>danial.mathematics@gmail.com</span></a>')
 about+=block('Profiles',''.join(f'<a class="profile-link" href="{url}"><span>{e(label)}</span>{icon("external")}</a>' for label,url in [('GitHub','https://github.com/intrajectory243'),('LinkedIn','https://www.linkedin.com/in/intrajectory')]))
-page('about','About','Contact and public profiles for Danial Keshavarzi.',about,'about')
+about+=block('CV',cv_link())
+page('about','About',f'Danial Keshavarzi — {HEADLINE}. Based in Mashhad, Iran. Contact, profiles and CV.',about,'about')
 
 write('404.html',shell('404','Page not found','This page could not be found.',header('Page not found')+'<p>The page may have moved. <a href="/">Return home.</a></p>','404',notfound=True))
 routes=['/']+['/'+slug+'/' for slug,*_ in SECTIONS]+['/projects/'+p[0]+'/' for p in PROJECTS]+['/interests/'+p[0]+'/' for p in INTERESTS]
